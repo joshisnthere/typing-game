@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>mutavitype</title>
+
+  <!-- grabbing syne for the ui + space mono for the typing area — monospace just hits diff -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ===== top nav bar ===== -->
+  <header class="header">
+    <div class="logo">chroma<span class="logo-accent">type</span></div>
+    <div class="mode-switcher">
+      <!-- time mode buttons — click to switch between 30s and 60s -->
+      <button class="mode-btn active" data-time="30">30s</button>
+      <button class="mode-btn" data-time="60">60s</button>
+    </div>
+  </header>
+
+  <!-- ===== main game area ===== -->
+  <main class="main">
+
+    <!-- stats bar sitting above the typing box -->
+    <div class="stats-bar">
+      <div class="stat">
+        <span class="stat-val" id="wpm-display">0</span>
+        <span class="stat-label">wpm</span>
+      </div>
+      <div class="stat-center">
+        <span class="timer" id="timer-display">30</span>
+      </div>
+      <div class="stat">
+        <span class="stat-val" id="acc-display">100</span>
+        <span class="stat-label">acc %</span>
+      </div>
+    </div>
+
+    <!-- the actual typing arena — rainbow border lives here -->
+    <div class="typing-arena" id="typing-arena">
+      <!-- words get rendered in here by js -->
+      <div class="words-container" id="words-container"></div>
+    </div>
+
+    <!-- hidden input — we capture keypresses here, user never sees this directly -->
+    <input
+      type="text"
+      id="hidden-input"
+      class="hidden-input"
+      autocomplete="off"
+      autocorrect="off"
+      autocapitalize="off"
+      spellcheck="false"
+      aria-hidden="true"
+    />
+
+    <!-- lil hint text under the box -->
+    <p class="hint" id="hint-text">click the box or press any key to start</p>
+
+  </main>
+
+  <!-- ===== results overlay — hidden until timer hits 0 ===== -->
+  <div class="results-overlay" id="results-overlay">
+    <div class="results-card">
+      <h2 class="results-title">gg 🎉</h2>
+
+      <div class="results-grid">
+        <div class="result-item">
+          <span class="result-num" id="result-wpm">0</span>
+          <span class="result-label">wpm</span>
+        </div>
+        <div class="result-item">
+          <span class="result-num" id="result-acc">0</span>
+          <span class="result-label">accuracy</span>
+        </div>
+        <div class="result-item">
+          <span class="result-num" id="result-correct">0</span>
+          <span class="result-label">correct</span>
+        </div>
+        <div class="result-item">
+          <span class="result-num" id="result-wrong">0</span>
+          <span class="result-label">wrong</span>
+        </div>
+      </div>
+
+      <button class="restart-btn" id="restart-btn">play again</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
